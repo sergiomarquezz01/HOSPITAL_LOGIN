@@ -1,0 +1,469 @@
+
+:root {
+    --color-primary: #1b5e20;           
+    --color-primary-light: #2e7d32;     
+    --color-secondary: #004080;         
+    --color-accent: #d4af37;           
+    --color-danger: #c0392b;            
+    --color-text-dark: #2c2c2c;
+    --color-text-light: #fdfdfd;
+    --color-bg-light: #f6f5f0;          
+    --color-bg-medium: #faf9f6;         
+    --color-sidebar: #1b2a1d;          
+    --color-card-bg: #ffffff;
+    --color-border: #ddd;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --font-family-sans: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --border-radius-soft: 10px;
+    --transition-speed: 0.3s;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-sans);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color var(--transition-speed) ease;
+}
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+
+.btn-primary, .btn-secondary, .btn-logout {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-soft);
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all var(--transition-speed) ease;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--color-bg-light);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.btn-logout {
+    background-color: var(--color-danger);
+    color: var(--color-text-light);
+    margin-top: auto;
+    width: calc(100% - 20px); 
+    align-self: center;
+}
+.btn-logout:hover {
+    background-color: #c0392b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-soft);
+    font-size: 1rem;
+    transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+.input-group input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    outline: none;
+}
+
+.error-message {
+    color: var(--color-danger);
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #007bff 100%);
+}
+
+.login-container {
+    background-color: var(--color-card-bg);
+    padding: 45px 50px;
+    border-radius: var(--border-radius-soft);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+    width: 400px;
+    max-width: 90%;
+    text-align: center;
+}
+
+.login-container h1.logo {
+    font-size: 2.8em;
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    font-weight: 700;
+}
+
+.login-container h2 {
+    font-size: 1.8em;
+    color: var(--color-text-dark);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    background-color: var(--color-bg-medium);
+}
+
+.sidebar {
+    background-color: var(--color-sidebar);
+    color: var(--color-text-light);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h1.logo {
+    font-size: 2.2em;
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.medico-info {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; 
+}
+.nav-menu a {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 15px 20px;
+    margin-bottom: 8px;
+    border-radius: var(--border-radius-soft);
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    font-weight: 500;
+}
+.nav-menu a:hover,
+.nav-menu a.active {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.content {
+    padding: 30px 40px;
+    background-color: var(--color-bg-medium);
+}
+
+.content h2 {
+    font-size: 2em;
+    color: var(--color-text-dark);
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 15px;
+    font-weight: 600;
+}
+
+.active-section {
+    display: block;
+}
+.hidden-section {
+    display: none;
+}
+
+.table-container {
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius-soft);
+    box-shadow: 0 4px 15px var(--color-shadow);
+    overflow-x: auto; 
+    margin-top: 20px;
+}
+
+#pacientes-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#pacientes-table th,
+#pacientes-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+#pacientes-table thead th {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+#pacientes-table tbody tr:hover {
+    background-color: #f5f5f5; 
+    cursor: pointer;
+}
+
+#pacientes-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.chart-box {
+    background-color: var(--color-card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius-soft);
+    box-shadow: 0 4px 15px var(--color-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+.chart-box h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    font-weight: 600;
+    text-align: center;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--color-card-bg);
+    margin: auto;
+    padding: 30px;
+    border-radius: var(--border-radius-soft);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    width: 700px; 
+    max-width: 90%;
+    position: relative;
+    animation: fadeIn 0.3s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 30px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    cursor: pointer;
+}
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-text-dark);
+    text-decoration: none;
+}
+
+.modal-content h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+.modal-content h4 {
+    color: var(--color-text-dark);
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+.modal-content p {
+    margin-bottom: 10px;
+}
+.modal-content ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+.modal-content ul li {
+    padding: 5px 0;
+    color: var(--color-text-dark);
+}
+
+
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        grid-template-columns: 200px 1fr;
+    }
+    .sidebar h1.logo {
+        font-size: 1.8em;
+    }
+    .nav-menu a {
+        padding: 12px 15px;
+        font-size: 0.95em;
+    }
+    .content {
+        padding: 20px 30px;
+    }
+    .charts-grid {
+        grid-template-columns: 1fr; 
+    }
+    .chart-box {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+    .sidebar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .sidebar h1.logo {
+        margin-bottom: 0;
+        font-size: 1.8em;
+    }
+    .medico-info {
+        display: none; 
+    }
+    .nav-menu {
+        display: none; 
+    }
+    .btn-logout {
+        margin-top: 0;
+        width: auto;
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    .content {
+        padding: 20px;
+    }
+    .modal-content {
+        width: 95%;
+        padding: 25px;
+    }
+    .login-container {
+        padding: 30px;
+    }
+    .login-container h1.logo {
+        font-size: 2.2em;
+    }
+    .login-container h2 {
+        font-size: 1.5em;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; 
+    }
+    .sidebar {
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .sidebar .logo, .sidebar .btn-logout {
+        flex-basis: 100%;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+}

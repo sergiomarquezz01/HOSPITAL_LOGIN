@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIS | Panel de Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h1 class="logo">⚓ HVE</h1>
+            <p class="medico-info">Dr/a. {{ nombre_medico }}</p>
+            <nav class="nav-menu">
+                <a href="#" class="active" onclick="showSection('pacientes')">Pacientes Asignados</a>
+                <a href="#" onclick="showSection('analiticas')">Análisis y Big Data</a>
+            </nav>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar Sesión</a>
+        </aside>
+
+        <main class="content">
+            <section id="pacientes" class="active-section">
+                <h2>Mis Pacientes</h2>
+                <div class="table-container">
+                    <table id="pacientes-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Edad</th>
+                                <th>Diagnóstico Principal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section id="analiticas" class="hidden-section">
+                <h2>Analíticas IA & Big Data</h2>
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <h3>Diagnósticos más Comunes (Big Data)</h3>
+                        <canvas id="diagnosticos-chart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h3>Riesgo de Reingreso (IA Simulación)</h3>
+                        <canvas id="riesgo-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <div id="detalle-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3 id="modal-paciente-nombre"></h3>
+                <p><strong>ID:</strong> <span id="modal-paciente-id"></span></p>
+                
+                <h4>Diagnósticos</h4>
+                <ul id="modal-diagnosticos-list"></ul>
+                
+                <h4>Tratamientos</h4>
+                <ul id="modal-tratamientos-list"></ul>
+                
+                <h4>Pruebas Programadas</h4>
+                <ul id="modal-pruebas-list"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
